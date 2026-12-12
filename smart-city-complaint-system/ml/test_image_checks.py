@@ -144,6 +144,36 @@ def run():
         results.append(ok)
         print(f"[{'PASS' if ok else 'FAIL'}] {label:34} -> {r['veracity_status']:13} match={r['text_image_match']} "
               f"risk={r['fake_risk_score']:.2f} factor={r['priority_factor']}")
+    # Regression: the standard IPTC block header "Photoshop 3.0" (written by cameras / phones / news tools)
+    # and the XMP "photoshop:" namespace must NOT count as Photoshop editing; a real CreatorTool still must.
+    import struct
+    rng = np.random.default_rng(0)
+    b = io.BytesIO(); Image.fromarray((rng.random((600, 800, 3)) * 255).astype("uint8")).save(b, "JPEG", quality=90)
+    jpg = b.getvalue()
+    def with_segment(marker, payload):
+        return jpg[:2] + marker + struct.pack(">H", len(payload) + 2) + payload + jpg[2:]
+    iptc = with_segment(b"\xff\xed", b"Photoshop 3.0\x008BIM\x04\x04\x00\x00\x00\x00\x00\x08\x1c\x02\x00\x00\x02\x00\x04")
+    xmp_ns = with_segment(b"\xff\xe1", b'http://ns.adobe.com/xap/1.0/\x00<rdf:Description xmlns:photoshop="http://ns.adobe.com/photoshop/1.0/" photoshop:ColorMode="3"/>')
+    xmp_ps = with_segment(b"\xff\xe1", b'http://ns.adobe.com/xap/1.0/\x00<rdf:Description xmp:CreatorTool="Adobe Photoshop 25.0"/>')
+    aux = with_segment(b"\xff\xe1", b'http://ns.adobe.com/xap/1.0/\x00<rdf:Description xmlns:aux="http://ns.adobe.com/exif/1.0/aux/" aux:ImageNumber="66101"/>')
+    for label, raw, want in (("IPTC 'Photoshop 3.0' header", iptc, False), ("XMP photoshop: namespace", xmp_ns, False),
+                             ("XMP CreatorTool Photoshop", xmp_ps, True)):
+        got = any(s["code"] == "EDITING_SOFTWARE" for s in analyze_authenticity(raw)["signals"])
+        ok = got == want
+        results.append(ok)
+        print(f"[{'PASS' if ok else 'FAIL'}] {label:34} -> editing flagged={got} (expected {want})")
+    for label, raw, want in (("XMP aux:ImageNumber (not 'imagen')", aux, False),):
+        got = any(s["code"] == "AI_METADATA" for s in analyze_authenticity(raw)["signals"])
+        ok = got == want
+        results.append(ok)
+        print(f"[{'PASS' if ok else 'FAIL'}] {label:34} -> AI flagged={got} (expected {want})")
+    # Trained AI-image probe (model/ai_probe.json): fires above its threshold, silent below it.
+    for label, probe, want in (("probe says AI (0.95 >= 0.59)", (0.95, 0.59), True), ("probe says real (0.20 < 0.59)", (0.20, 0.59), False)):
+        a = analyze_authenticity(jpg, ai_probe=probe)
+        got = any(s["code"] == "AI_VISUAL" for s in a["signals"])
+        ok = got == want and (a["verdict"] == "LIKELY_FAKE") == want
+        results.append(ok)
+        print(f"[{'PASS' if ok else 'FAIL'}] {label:34} -> AI_VISUAL={got} verdict={a['verdict']}")
     print(f"\n{sum(results)}/{len(results)} passed")
     return all(results)
 

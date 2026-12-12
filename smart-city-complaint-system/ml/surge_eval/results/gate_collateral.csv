@@ -308,7 +308,7 @@ gate_fp_rate,cat,detected
 0.2,road,True
 0.2,road,True
 0.2,road,True
-0.2,road,True
+0.2,road,False
 0.2,road,True
 0.2,road,True
 0.2,electric,True

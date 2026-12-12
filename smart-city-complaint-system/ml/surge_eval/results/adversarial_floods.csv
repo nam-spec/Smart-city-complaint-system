@@ -4257,7 +4257,7 @@ road,10,0.5,True,True
 road,10,0.5,True,True
 road,10,0.5,False,True
 road,10,0.5,True,True
-road,10,0.5,False,True
+road,10,0.5,False,False
 road,10,0.5,True,True
 road,10,0.5,False,True
 road,10,0.5,False,False
@@ -4472,7 +4472,7 @@ road,15,0.5,True,True
 road,15,0.5,True,True
 road,15,0.5,True,True
 road,15,0.5,True,True
-road,15,0.5,True,True
+road,15,0.5,True,False
 road,15,0.5,True,True
 road,15,0.5,True,True
 road,15,0.5,True,True

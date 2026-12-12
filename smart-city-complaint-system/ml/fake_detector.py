@@ -22,6 +22,7 @@ returned here (`phash`) with earlier complaints.
 """
 import io
 import math
+import re
 import os
 from datetime import datetime, timezone
 
@@ -200,11 +201,39 @@ def _ai_detector_probability(img):
         return None
 
 
+def _metadata_bytes(raw):
+    """Only the metadata part of the file (JPEG APPn/COM segments before the image data, PNG ancillary
+    chunks other than IDAT). Searching the whole file would match marker strings that occur by chance
+    inside compressed pixel data (a real false positive we observed on a genuine photo)."""
+    out = []
+    if raw[:2] == b"\xff\xd8":                       # JPEG
+        i = 2
+        while i + 4 <= len(raw) and raw[i] == 0xFF:
+            marker = raw[i + 1]
+            if marker in (0xDA, 0xD9):                 # start of scan / end of image
+                break
+            seg_len = int.from_bytes(raw[i + 2:i + 4], "big")
+            if 0xE0 <= marker <= 0xEF or marker == 0xFE:
+                out.append(raw[i + 4:i + 2 + seg_len])
+            i += 2 + seg_len
+        return b"".join(out)
+    if raw[:8] == b"\x89PNG\r\n\x1a\n":                # PNG
+        i = 8
+        while i + 8 <= len(raw):
+            n = int.from_bytes(raw[i:i + 4], "big")
+            ctype = raw[i + 4:i + 8]
+            if ctype not in (b"IDAT", b"IEND"):
+                out.append(ctype + raw[i + 8:i + 8 + n])
+            i += 12 + n
+        return b"".join(out)
+    return raw[:65536]                                  # other formats: header only
+
+
 # ---------------------------------------------------------------------------
 # main entry
 # ---------------------------------------------------------------------------
 def analyze_authenticity(image_input, latitude=None, longitude=None, now=None,
-                         clip_ai_probability=None, max_photo_age_days=30):
+                         clip_ai_probability=None, max_photo_age_days=30, ai_probe=None):
     """Returns {risk_score, verdict, signals[], phash, exif, ela}.
     verdict: AUTHENTIC | SUSPICIOUS | LIKELY_FAKE"""
     now = now or datetime.now()
@@ -218,12 +247,14 @@ def analyze_authenticity(image_input, latitude=None, longitude=None, now=None,
         signals.append({"code": code, "weight": round(float(weight), 3), "message": message})
 
     exif = _exif(img)
-    low_raw = raw.lower()
+    low_raw = _metadata_bytes(raw).lower()
 
     # 1. AI generator fingerprints in metadata ---------------------------------
     png_keys = {k.lower() for k in (img.info or {}).keys() if isinstance(k, str)}
     ai_keys = png_keys & PNG_AI_KEYS
-    hits = [m.decode(errors="ignore") for m in AI_MARKERS if m in low_raw[:2_000_000]]
+    # whole-word match: "imagen" must not match the standard XMP field "aux:ImageNumber", "dalle" not "dalle-x" etc.
+    hits = [m.decode(errors="ignore") for m in AI_MARKERS
+            if re.search(rb"(?<![a-z0-9])" + re.escape(m) + rb"(?![a-z0-9])", low_raw)]
     sw = str(exif.get("software", "")).lower()
     if ai_keys or hits:
         what = ", ".join(sorted(set(list(ai_keys) + hits)))[:120]
@@ -234,19 +265,30 @@ def analyze_authenticity(image_input, latitude=None, longitude=None, now=None,
     if p_det is not None and p_det >= 0.6:
         add("AI_VISUAL", 0.70 * (p_det - 0.5) / 0.5 + 0.2,
             f"AI-image detector rates this image {p_det:.0%} likely AI-generated.")
-    elif clip_ai_probability is not None and clip_ai_probability >= 0.70:
-        add("AI_VISUAL", 0.40 * (clip_ai_probability - 0.5) / 0.5,
-            f"Visual style resembles an AI render / digital art ({clip_ai_probability:.0%}).")
+    elif ai_probe is not None and ai_probe[0] is not None and ai_probe[0] >= ai_probe[1]:
+        # trained CLIP linear probe (model/ai_probe.json): works on WhatsApp-forwarded images whose
+        # metadata is gone (86.7% recall at 0.9% false flags in our benchmark)
+        add("AI_VISUAL", 0.60, f"Trained AI-image detector rates this photo {ai_probe[0]:.0%} likely AI-generated.")
+    # The zero-shot CLIP "AI render vs phone photo" rule (clip_ai_probability) is no longer used: on real
+    # ChatGPT / Gemini / Leonardo images it caught 0% (AUC 0.14-0.67). The value is still accepted and reported.
 
     # 3. Editing software ---------------------------------------------------------
+    # "Photoshop 3.0" is the standard JPEG APP13 (IPTC) block header and "photoshop:" an XMP namespace;
+    # cameras, phones and news tools write both without Photoshop ever being used. Remove these generic
+    # containers before searching, so only real editor names (EXIF Software, XMP CreatorTool /
+    # softwareAgent, PNG text) count.
+    clean_raw = low_raw
+    for generic in (b"photoshop 3.0", b"ns.adobe.com/photoshop", b"xmlns:photoshop", b"photoshop:"):
+        clean_raw = clean_raw.replace(generic, b"")
+
     def find(names):
         e = next((n for n in names if n in sw), None)
-        return e or next((n for n in names if n.encode() in low_raw[:200_000]), None)
-    editor = find(EDITORS)
+        return e or next((n for n in names if n.encode() in clean_raw), None)
+    light = find(LIGHT_EDITORS)                       # "Adobe Photoshop Lightroom" is a light editor
+    editor = None if light else find(EDITORS)
     if editor:
         add("EDITING_SOFTWARE", 0.35, f"Image was saved by editing software ({editor}).")
     else:
-        light = find(LIGHT_EDITORS)
         if light:
             add("EDITING_SOFTWARE", 0.20, f"Image was adjusted in a photo app ({light}).")
 
@@ -254,7 +296,7 @@ def analyze_authenticity(image_input, latitude=None, longitude=None, now=None,
     w, h = img.size
     tall = max(w, h) / max(1, min(w, h))
     comment = str(exif.get("user_comment", "")).lower()
-    if "screenshot" in comment or b"screenshot" in low_raw[:100_000]:
+    if "screenshot" in comment or b"screenshot" in low_raw:
         add("SCREENSHOT", 0.55, "Image is tagged as a screenshot.")
     elif fmt == "PNG" and not exif.get("make") and min(w, h) in SCREEN_WIDTHS and tall >= 1.75:
         add("SCREENSHOT", 0.45, f"Phone-screen sized PNG ({w}x{h}) without camera data - likely a screenshot.")

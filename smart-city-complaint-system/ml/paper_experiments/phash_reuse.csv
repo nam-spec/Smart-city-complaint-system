@@ -1,0 +1,10 @@
+transform,n,median_distance,detected_pct(<=6)
+resize_50,31,0.0,100.0
+jpeg_q40,31,0.0,100.0
+whatsapp_chain,31,0.0,100.0
+brightness_+20,31,0.0,100.0
+crop_10pct,31,12.0,9.67741935483871
+screenshot_of_photo,31,20.0,0.0
+rotate_5deg,31,12.0,0.0
+mirror,31,32.0,0.0
+DISTINCT images (false match),465,32.0,0.21505376344086022

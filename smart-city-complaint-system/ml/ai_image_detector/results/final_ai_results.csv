@@ -1,0 +1,31 @@
+test,method,n_ai,n_real,precision,recall,f1,fpr,auc,tp,fp,fn,tn,recall_ci
+unseen generator: chatgpt,"forensic gate, original",13,459,3.9,100.0,7.4,70.6,0.996,13,324,0,135,77.2-100.0
+unseen generator: chatgpt,"forensic gate, fixed",13,459,5.6,100.0,10.5,48.1,1.0,13,221,0,238,77.2-100.0
+unseen generator: chatgpt,"authenticity checks, fixed",13,459,18.3,100.0,31.0,12.6,1.0,13,58,0,401,77.2-100.0
+unseen generator: chatgpt,CLIP zero-shot 'AI render',13,459,0.0,0.0,0,0.9,0.137,0,4,13,455,0.0-22.8
+unseen generator: chatgpt,CLIP linear probe (new),13,459,75.0,46.2,57.1,0.4,0.962,6,2,7,457,23.2-70.9
+unseen generator: chatgpt,authenticity checks + probe (proposed),13,459,18.1,100.0,30.6,12.9,1.0,13,59,0,400,77.2-100.0
+unseen generator: gemini,"forensic gate, original",31,459,4.1,45.2,7.6,70.6,0.521,14,324,17,135,29.2-62.2
+unseen generator: gemini,"forensic gate, fixed",31,459,6.0,45.2,10.5,48.1,0.573,14,221,17,238,29.2-62.2
+unseen generator: gemini,"authenticity checks, fixed",31,459,19.4,45.2,27.2,12.6,0.765,14,58,17,401,29.2-62.2
+unseen generator: gemini,CLIP zero-shot 'AI render',31,459,0.0,0.0,0,0.9,0.33,0,4,31,455,-0.0-11.0
+unseen generator: gemini,CLIP linear probe (new),31,459,78.6,71.0,74.6,1.3,0.986,22,6,9,453,53.4-83.9
+unseen generator: gemini,authenticity checks + probe (proposed),31,459,28.7,80.6,42.4,13.5,0.911,25,62,6,397,63.7-90.8
+unseen generator: other,"forensic gate, original",6,459,0.0,0.0,0,70.6,0.108,0,324,6,135,0.0-39.0
+unseen generator: other,"forensic gate, fixed",6,459,0.0,0.0,0,48.1,0.185,0,221,6,238,0.0-39.0
+unseen generator: other,"authenticity checks, fixed",6,459,0.0,0.0,0,12.6,0.505,0,58,6,401,0.0-39.0
+unseen generator: other,CLIP zero-shot 'AI render',6,459,0.0,0.0,0,0.9,0.669,0,4,6,455,0.0-39.0
+unseen generator: other,CLIP linear probe (new),6,459,16.7,16.7,16.7,1.1,0.759,1,5,5,454,3.0-56.4
+unseen generator: other,authenticity checks + probe (proposed),6,459,1.6,16.7,2.9,13.3,0.637,1,61,5,398,3.0-56.4
+WhatsApp-stripped AI,"forensic gate, original",15,459,0.0,0.0,0,70.6,0.13,0,324,15,135,-0.0-20.4
+WhatsApp-stripped AI,"forensic gate, fixed",15,459,0.0,0.0,0,48.1,0.221,0,221,15,238,-0.0-20.4
+WhatsApp-stripped AI,"authenticity checks, fixed",15,459,0.0,0.0,0,12.6,0.571,0,58,15,401,-0.0-20.4
+WhatsApp-stripped AI,CLIP zero-shot 'AI render',15,459,0.0,0.0,0,0.9,0.442,0,4,15,455,-0.0-20.4
+WhatsApp-stripped AI,CLIP linear probe (new),15,459,76.5,86.7,81.2,0.9,0.993,13,4,2,455,62.1-96.3
+WhatsApp-stripped AI,authenticity checks + probe (proposed),15,459,17.6,86.7,29.2,13.3,0.934,13,61,2,398,62.1-96.3
+all generators seen,"forensic gate, original",13,459,1.5,38.5,2.9,70.6,0.453,5,324,8,135,17.7-64.5
+all generators seen,"forensic gate, fixed",13,459,2.2,38.5,4.2,48.1,0.504,5,221,8,238,17.7-64.5
+all generators seen,"authenticity checks, fixed",13,459,7.9,38.5,13.2,12.6,0.705,5,58,8,401,17.7-64.5
+all generators seen,CLIP zero-shot 'AI render',13,459,0.0,0.0,0,0.9,0.269,0,4,13,455,0.0-22.8
+all generators seen,CLIP linear probe (new),13,459,76.5,100.0,86.7,0.9,0.998,13,4,0,455,77.2-100.0
+all generators seen,authenticity checks + probe (proposed),13,459,17.6,100.0,29.9,13.3,0.994,13,61,0,398,77.2-100.0

@@ -29,14 +29,20 @@ from surge_core import (BINS_PER_DAY, BIN_MIN, Grid, baseline_city_uniform, base
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.environ.get("COMPLAINTS_CSV", os.path.join(HERE, "..", "data", "complaints_clean.csv"))
 CACHE = os.path.join(HERE, "cache")
-OUT = os.path.join(HERE, "results")
+SPLIT = os.environ.get("SPLIT", "main")    # "alt" = robustness split (Jan train / Feb test)
+OUT = os.path.join(HERE, "results" if SPLIT == "main" else "results_alt")
 os.makedirs(OUT, exist_ok=True)
 QUICK = os.environ.get("QUICK") == "1"
 
 T0 = pd.Timestamp("2022-01-01")
-N_BINS = 90 * BINS_PER_DAY
-TRAIN_END = 59 * BINS_PER_DAY            # 1 Jan - 28 Feb
-CAL_END = 69 * BINS_PER_DAY              # 1 - 10 Mar
+if SPLIT == "alt":
+    N_BINS = 59 * BINS_PER_DAY           # robustness split: train 1-31 Jan, calibrate 1-7 Feb, test 8-28 Feb
+    TRAIN_END = 31 * BINS_PER_DAY
+    CAL_END = 38 * BINS_PER_DAY
+else:
+    N_BINS = 90 * BINS_PER_DAY
+    TRAIN_END = 59 * BINS_PER_DAY        # 1 Jan - 28 Feb
+    CAL_END = 69 * BINS_PER_DAY          # 1 - 10 Mar
 LOOK = BINS_PER_DAY                      # look-back bins for windows / EWMA / CUSUM warm-up
 SEG0 = TRAIN_END - LOOK                  # scored segment starts here
 CAL = (LOOK, LOOK + (CAL_END - TRAIN_END))          # indexes inside the segment
@@ -44,6 +50,8 @@ TEST = (CAL[1], N_BINS - SEG0)
 FAR_TARGETS = [5, 10, 25, 50, 100]      # alarm episodes per day, city-wide, all categories
 SEEDS = [11, 22, 33] if not QUICK else [11]
 INTENSITIES = [5, 10, 15, 25] if not QUICK else [10, 25]
+if SPLIT == "alt":
+    SEEDS, INTENSITIES = [44, 55], [10, 15]
 PROFILES = {"fast": 6, "slow": 24} if not QUICK else {"fast": 6}   # duration in bins (30 / 120 min)
 SURGES_PER_CAT = 8
 
@@ -214,7 +222,8 @@ def main():
     ev = ev[(ev["bin"] >= 0) & (ev["bin"] < N_BINS)]
     how = hour_of_week(np.arange(N_BINS), T0)
     active = np.zeros(grid.n, dtype=bool)
-    active[ev["ci"].unique()] = True
+    # training-only eligible-cell mask (no calibration/test information leaks into the baseline)
+    active[ev[ev["bin"] < TRAIN_END]["ci"].unique()] = True
     cats = [c for c in ev["cat"].value_counts().index if c != "other"]
     if QUICK:
         cats = cats[:4]
@@ -231,6 +240,8 @@ def main():
     log("baselines ready")
 
     all_methods = METHODS + ABLATIONS
+    if SPLIT == "alt":
+        all_methods = ["proposed_mw", "proposed", "deployed", "poisson_raw", "ewma", "cusum", "scan"]
     n_cal = CAL[1] - CAL[0]
     n_test = TEST[1] - TEST[0]
 
@@ -292,6 +303,15 @@ def main():
                 log(f"injection {profile} m={m_int} seed={seed} done ({len(rows):,} rows)")
     inj = pd.DataFrame(rows)
     inj.to_csv(os.path.join(OUT, "injection_detections.csv"), index=False)
+    if SPLIT == "alt":
+        with open(os.path.join(OUT, "meta.json"), "w") as f:
+            json.dump({"thresholds": thresholds, "far_test": far_test, "production_point": prod,
+                       "split": {"train": "2022-01-01..2022-01-31", "calibration": "2022-02-01..2022-02-07",
+                                 "test": "2022-02-08..2022-02-28"}, "seeds": SEEDS,
+                       "intensities": INTENSITIES, "methods": all_methods,
+                       "runtime_min": round((time.time() - t_start) / 60, 1)}, f, indent=1, default=float)
+        log("alt split done")
+        return
 
     # ---- E3: adversarial floods ------------------------------------------------------------------
     adv_rows = []

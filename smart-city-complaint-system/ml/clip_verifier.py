@@ -184,3 +184,44 @@ def verify_image_veracity(image_input, predicted_text_category):
 if __name__ == "__main__":
     print("Testing clip_verifier module...")
     print("available:", is_available())
+
+# ---------------------------------------------------------------------------------------------------------
+# Trained AI-image detector: logistic regression on the CLIP embedding of a "laundered" copy of the image
+# (longest side <= 1280 px, JPEG quality 75), trained by ai_image_detector/run_ai_detector.py.
+_ai_probe = None
+_AI_PROBE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "model", "ai_probe.json")
+
+
+def _load_ai_probe():
+    global _ai_probe
+    if _ai_probe is None:
+        import json
+        if not os.path.exists(_AI_PROBE_PATH):
+            _ai_probe = False
+        else:
+            d = json.load(open(_AI_PROBE_PATH))
+            _ai_probe = (np.array(d["coef"], dtype=np.float32), float(d["intercept"]), float(d["threshold"]))
+    return _ai_probe or None
+
+
+def _launder(image):
+    import io
+    from PIL import Image
+    im = image.convert("RGB")
+    s = 1280 / max(im.size)
+    if s < 1:
+        im = im.resize((round(im.size[0] * s), round(im.size[1] * s)), Image.BICUBIC)
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=75)
+    buf.seek(0)
+    return Image.open(buf).convert("RGB")
+
+
+def ai_probe_probability(image):
+    """(probability that the photo is AI-generated, decision threshold), or (None, None) if unavailable."""
+    probe = _load_ai_probe()
+    if probe is None or not is_available():
+        return None, None
+    coef, b, thr = probe
+    e = _image_embedding(_launder(image))
+    return float(1 / (1 + np.exp(-(float(coef @ e) + b)))), thr

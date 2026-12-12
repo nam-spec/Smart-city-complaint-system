@@ -1,0 +1,171 @@
+id,text,label,lang,subset,"UrbanPulse (deployed, + MiniLM encoder)",UrbanPulse (TF-IDF fallback),TF-IDF word + LR,TF-IDF char + linear SVM,TF-IDF word + Naive Bayes,Keyword lexicon only,MuRIL (seed 42),MuRIL (seed 43),MuRIL (seed 44),XLM-R base (seed 42),IndicBERT v2 (seed 42),MiniLM encoder alone
+0,Massive fire outbreak in commercial building second floor,fire,en,benchmark_102,fire,fire,fire,fire,fire,fire,fire,fire,fire,fire,fire,fire
+1,मुख्य बाजारातील दुकानाला भीषण आग लागली आहे,fire,mr,benchmark_102,fire,fire,fire,fire,fire,fire,fire,fire,fire,fire,fire,fire
+2,residential apartment me aag lagi h emergency bhejiyega,fire,hinglish,benchmark_102,fire,fire,fire,fire,fire,fire,fire,fire,fire,fire,fire,housing
+3,आग की लपटें दिखाई दे रही हैं तुरंत फायर ब्रिगेड भेजो,fire,hi,benchmark_102,fire,fire,fire,fire,fire,fire,fire,fire,fire,fire,fire,fire
+4,Transformer explosion caught fire near petrol pump,fire,en,benchmark_102,fire,fire,fire,fire,fire,fire,fire,fire,fire,fire,fire,fire
+5,shop me short circuit se aag lag gayi h dhua nikal raha h,fire,hinglish,benchmark_102,fire,fire,fire,fire,fire,electric,fire,fire,fire,fire,fire,road
+6,LPG cylinder leaking in apartment kitchen heavy smell,gas,en,benchmark_102,gas,gas,gas,gas,gas,gas,gas,gas,gas,gas,gas,gas
+7,गॅस सिलेंडरमधून वास येत आहे गळती झाली असावी,gas,mr,benchmark_102,gas,gas,gas,gas,gas,gas,gas,gas,gas,gas,gas,gas
+8,commercial gas pipe leak ho gaya h cylinder blast ka khatra h,gas,hinglish,benchmark_102,gas,gas,gas,gas,gas,gas,gas,gas,gas,gas,gas,gas
+9,रसोई में गैस सिलेंडर से बहुत तेज रिसाव हो रहा है,gas,hi,benchmark_102,gas,gas,gas,gas,gas,gas,gas,gas,gas,gas,gas,gas
+10,Methane gas fumes coming from underground pipeline,gas,en,benchmark_102,gas,gas,gas,gas,gas,gas,gas,gas,gas,gas,gas,gas
+11,gas regulator kharab h hissing sound aa raha h,gas,hinglish,benchmark_102,gas,gas,gas,gas,gas,gas,gas,gas,gas,gas,gas,gas
+12,Live electric wire snapped and falling on waterlogged road,electric,en,benchmark_102,electric,electric,electric,drainage,electric,electric,electric,electric,electric,electric,electric,electric
+13,वीज गेली आहे ट्रान्सफॉर्मरमधून ठिणग्या पडत आहेत,electric,mr,benchmark_102,electric,electric,sanitation,electric,electric,electric,electric,electric,electric,electric,electric,electric
+14,bijli ka taar toot gaya h transformer blast hua h blackout,electric,hinglish,benchmark_102,electric,electric,electric,electric,electric,electric,electric,electric,electric,electric,electric,electric
+15,मोहल्ले में पिछले 6 घंटे से बिजली गुल है लाइट नहीं है,electric,hi,benchmark_102,electric,electric,electric,electric,electric,electric,electric,electric,electric,electric,electric,electric
+16,Streetlight pole sparking continuously near school gate,electric,en,benchmark_102,electric,electric,electric,electric,electric,electric,electric,electric,electric,electric,electric,electric
+17,voltage high low ho raha h bulb udd gaya,electric,hinglish,benchmark_102,electric,electric,electric,electric,electric,electric,electric,electric,electric,electric,electric,electric
+18,Main water supply pipeline burst drinking water wasted,water,en,benchmark_102,water,water,water,water,water,water,water,water,water,water,water,water
+19,पिण्याच्या पाण्याचा नळ तीन दिवसांपासून बंद आहे पाणी येत नाही,water,mr,benchmark_102,water,water,water,water,drainage,water,water,water,water,water,water,water
+20,paani ki pipe toot gayi h drinking water nahi aa raha h,water,hinglish,benchmark_102,water,water,water,water,water,water,water,water,water,water,water,sanitation
+21,पानी की टंकी से गंदा और बदबूदार पानी आ रहा है,water,hi,benchmark_102,water,water,sanitation,water,sanitation,water,water,water,water,drainage,water,drainage
+22,Water tanker required immediately in block C,water,en,benchmark_102,water,water,water,water,water,water,water,water,water,water,water,water
+23,dirty muddy paani aa raha h peene ke liye paani nahi h,water,hinglish,benchmark_102,water,water,water,water,water,water,water,water,water,water,water,water
+24,Open sewage drain overflowing into residential street,drainage,en,benchmark_102,drainage,drainage,drainage,drainage,drainage,drainage,drainage,drainage,drainage,drainage,drainage,drainage
+25,गटार तुंबले आहे रस्त्यावर सांडपाणी साचले आहे,drainage,mr,benchmark_102,drainage,drainage,drainage,drainage,drainage,drainage,drainage,drainage,drainage,drainage,drainage,traffic
+26,gutar overflow ho gaya h nala jam h paani bhar gaya h,drainage,hinglish,benchmark_102,drainage,drainage,drainage,drainage,drainage,drainage,drainage,drainage,drainage,drainage,drainage,road
+27,नाली का पानी सड़क पर बह रहा है मच्छर पनप रहे हैं,drainage,hi,benchmark_102,drainage,drainage,road,water,road,drainage,health,health,water,drainage,health,health
+28,Choked septic tank causing heavy waterlogging in colony,drainage,en,benchmark_102,drainage,drainage,drainage,drainage,drainage,drainage,drainage,drainage,drainage,drainage,drainage,drainage
+29,manhole overflow ho raha h nala block h,drainage,hinglish,benchmark_102,drainage,drainage,drainage,drainage,drainage,drainage,drainage,drainage,drainage,drainage,drainage,road
+30,Overflowing garbage bin not cleared for past five days,sanitation,en,benchmark_102,sanitation,sanitation,sanitation,sanitation,sanitation,sanitation,sanitation,sanitation,sanitation,sanitation,sanitation,sanitation
+31,कचऱ्याची गाडी आली नाही रस्त्यावर कचरा साचला आहे,sanitation,mr,benchmark_102,sanitation,sanitation,sanitation,sanitation,sanitation,drainage,sanitation,sanitation,sanitation,sanitation,sanitation,sanitation
+32,kachra gaddi 4 din se nahi aayi h badboo aa rahi h,sanitation,hinglish,benchmark_102,sanitation,sanitation,sanitation,sanitation,sanitation,sanitation,sanitation,sanitation,sanitation,sanitation,sanitation,sanitation
+33,कचरापेटी भरकर बाहर सड़न पैदा कर रही है मक्खियां हो रही हैं,sanitation,hi,benchmark_102,sanitation,sanitation,water,sanitation,noise,sanitation,sanitation,sanitation,sanitation,sanitation,sanitation,sanitation
+34,Dead animal carcass lying on main road stinking,sanitation,en,benchmark_102,sanitation,sanitation,sanitation,sanitation,sanitation,sanitation,sanitation,sanitation,sanitation,sanitation,sanitation,sanitation
+35,dustbin overflow ho raha h sadak pe kachra phail gaya h,sanitation,hinglish,benchmark_102,sanitation,sanitation,sanitation,sanitation,drainage,sanitation,drainage,sanitation,sanitation,drainage,sanitation,pollution
+36,Dangerous deep pothole on flyover causing accidents,road,en,benchmark_102,road,road,road,road,road,road,road,road,road,road,road,road
+37,रस्त्यावर मोठे खड्डे पडले आहेत वाहन चालवणे कठीण झाले आहे,road,mr,benchmark_102,road,road,road,road,road,road,road,road,road,road,road,road
+38,sadak pe bada khadda h accident ho sakta h footpath kharab h,road,hinglish,benchmark_102,road,road,road,road,road,road,road,road,road,road,road,road
+39,सड़क धंस गई है बड़ा गड्डा हो गया है तुरंत मरम्मत करो,road,hi,benchmark_102,road,road,road,road,road,road,road,road,road,road,road,road
+40,Broken pavement slabs posing hazard to senior citizens,road,en,benchmark_102,road,road,road,road,road,housing,road,housing,housing,road,road,road
+41,pothole ki wajah se bike slip ho gayi h road repair karo,road,hinglish,benchmark_102,road,road,road,road,road,road,road,road,road,road,road,road
+42,Huge traffic jam due to illegal double parking on main road,traffic,en,benchmark_102,traffic,traffic,traffic,traffic,traffic,traffic,traffic,traffic,traffic,traffic,traffic,traffic
+43,चौकात मोठी वाहतूक कोंडी झाली आहे सिग्नल बंद आहे,traffic,mr,benchmark_102,traffic,traffic,drainage,traffic,drainage,traffic,traffic,traffic,traffic,traffic,traffic,traffic
+44,traffic jam laga h signal kharab h gaadi parking block h,traffic,hinglish,benchmark_102,traffic,traffic,traffic,traffic,traffic,traffic,traffic,traffic,traffic,traffic,traffic,traffic
+45,गाड़ियों की लंबी कतार लगी है कोई ट्रैफिक पुलिस नहीं है,traffic,hi,benchmark_102,traffic,traffic,sanitation,traffic,sanitation,public_safety,traffic,traffic,traffic,traffic,traffic,traffic
+46,Vehicles parked on wrong side blocking hospital entrance,traffic,en,benchmark_102,traffic,traffic,traffic,traffic,traffic,traffic,traffic,traffic,traffic,traffic,traffic,traffic
+47,wrong side driving se traffic block ho gaya h,traffic,hinglish,benchmark_102,traffic,traffic,traffic,traffic,traffic,traffic,traffic,traffic,traffic,traffic,traffic,traffic
+48,Loud DJ music playing past midnight exceeding decibel limit,noise,en,benchmark_102,noise,noise,noise,noise,noise,noise,noise,noise,noise,noise,noise,noise
+49,रात्री उशिरापर्यंत लाउडस्पीकरचा मोठा आवाज सुरू आहे,noise,mr,benchmark_102,noise,noise,noise,noise,noise,noise,noise,noise,noise,noise,noise,noise
+50,raat ko 1 baje loud speaker dj aawaz ho raha h disturbed,noise,hinglish,benchmark_102,noise,noise,noise,noise,noise,noise,noise,noise,noise,noise,noise,noise
+51,डीजे की तेज आवाज से बुजुर्गों की तबीयत खराब हो रही है,noise,hi,benchmark_102,noise,noise,noise,noise,noise,noise,noise,noise,noise,noise,noise,noise
+52,Commercial construction site drilling noise late night,noise,en,benchmark_102,noise,noise,noise,noise,noise,noise,noise,noise,noise,noise,noise,noise
+53,loudspeaker aawaz band કરાવiye shor mach raha h,noise,hinglish,benchmark_102,noise,noise,noise,noise,noise,noise,noise,noise,noise,noise,noise,noise
+54,Structural crack in building balcony ceiling slab loose,housing,en,benchmark_102,housing,housing,housing,housing,housing,housing,housing,housing,housing,housing,housing,housing
+55,इमारतीच्या भिंतीला मोठी तडे गेले आहेत स्लॅब पडत आहे,housing,mr,benchmark_102,housing,housing,housing,housing,housing,housing,housing,housing,housing,gas,housing,housing
+56,deewar me bada crack aa gaya h chhat ka plaster gir raha h,housing,hinglish,benchmark_102,housing,housing,housing,housing,housing,housing,housing,housing,housing,housing,housing,water
+57,मकान की छत से पानी टपक रहा है प्लास्टर गिर रहा है,housing,hi,benchmark_102,housing,housing,housing,housing,housing,housing,housing,housing,housing,housing,housing,housing
+58,Dilapidated building wall leaning dangerously towards road,housing,en,benchmark_102,housing,housing,housing,housing,housing,housing,housing,housing,housing,housing,housing,housing
+59,building balcony plaster loose ho gaya h unsafe h,housing,hinglish,benchmark_102,housing,housing,housing,housing,housing,housing,housing,housing,housing,housing,housing,housing
+60,Giant tree branch uprooted and blocking neighborhood road,environment,en,benchmark_102,environment,environment,environment,environment,environment,environment,environment,environment,environment,environment,environment,environment
+61,मोठे झाड वादळामुळे रस्त्यावर कोसळले आहे रस्ता बंद झाला,environment,mr,benchmark_102,environment,environment,environment,environment,road,environment,environment,environment,environment,environment,environment,environment
+62,bada zhaad ped gir gaya h road block ho gaya h,environment,hinglish,benchmark_102,environment,environment,environment,environment,environment,environment,environment,environment,environment,environment,environment,encroachment
+63,पार्क में सूखा पेड़ गिरने की कगार पर है तुरंत काटो,environment,hi,benchmark_102,environment,environment,health,environment,encroachment,environment,environment,environment,environment,environment,environment,environment
+64,Public park bushes overgrown and neglected,environment,en,benchmark_102,environment,environment,environment,environment,environment,environment,environment,environment,environment,environment,environment,environment
+65,park me zhaad ki phandi toot ke giri h green belt maintenance,environment,hinglish,benchmark_102,environment,environment,environment,environment,environment,environment,environment,environment,environment,environment,environment,road
+66,Industrial chimney emitting dark toxic smoke into residential air,pollution,en,benchmark_102,pollution,pollution,pollution,pollution,pollution,pollution,pollution,pollution,pollution,pollution,pollution,pollution
+67,कारखान्यातून विषारी धूर सोडला जात आहे श्वास घेणे कठीण,pollution,mr,benchmark_102,pollution,pollution,pollution,pollution,pollution,pollution,pollution,pollution,pollution,pollution,pollution,pollution
+68,factory se toxic dhua nikal raha h hawa kharab ho gayi h,pollution,hinglish,benchmark_102,pollution,pollution,pollution,pollution,pollution,pollution,pollution,pollution,pollution,pollution,pollution,pollution
+69,हवा में प्रदूषण बहुत बढ़ गया है सांस लेने में तकलीफ हो रही है,pollution,hi,benchmark_102,pollution,pollution,pollution,pollution,pollution,pollution,pollution,pollution,pollution,pollution,pollution,pollution
+70,Untreated chemical effluent discharged into local stream,pollution,en,benchmark_102,pollution,pollution,pollution,pollution,pollution,pollution,pollution,pollution,pollution,pollution,pollution,pollution
+71,chemical waste se smog aur dhua phail raha h,pollution,hinglish,benchmark_102,pollution,pollution,pollution,pollution,fire,pollution,pollution,pollution,pollution,pollution,pollution,sanitation
+72,Pack of aggressive stray dogs attacking pedestrians near school,animals,en,benchmark_102,animals,animals,animals,animals,animals,animals,animals,animals,animals,animals,animals,animals
+73,भटकणारे कुत्रे लहान मुलांना चावत आहेत धोकादायक परिस्थिति,animals,mr,benchmark_102,animals,animals,housing,animals,housing,animals,animals,animals,animals,animals,animals,animals
+74,bhatakne wale kutte bachhon ko bite kar rahe h rabies khatra,animals,hinglish,benchmark_102,animals,animals,animals,animals,animals,animals,animals,animals,animals,animals,animals,sanitation
+75,आवारा कुत्ते रास्ते पर लोगों को काट रहे हैं तुरंत पकड़े जाएं,animals,hi,benchmark_102,animals,animals,noise,animals,noise,animals,animals,animals,animals,animals,animals,animals
+76,Dead cattle lying on highway obstructing traffic,animals,en,benchmark_102,animals,traffic,sanitation,sanitation,sanitation,animals,sanitation,animals,animals,animals,sanitation,animals
+77,stray dog katne laga h kutta rabid lag raha h,animals,hinglish,benchmark_102,animals,animals,animals,animals,animals,animals,animals,animals,animals,animals,animals,water
+78,City bus route 302 delayed by over an hour commuters waiting,public_transport,en,benchmark_102,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport
+79,बस स्थानकावर बस वेळेवर येत नाही प्रवासी ताटकळले आहेत,public_transport,mr,benchmark_102,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport
+80,bus timing cancel ho gayi h auto rickshaw wale extra fare maang rahe h,public_transport,hinglish,benchmark_102,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport
+81,मेट्रो स्टेशन पर लिफ्ट और एस्केलेटर काम नहीं कर रहे हैं,public_transport,hi,benchmark_102,public_transport,public_transport,water,public_transport,water,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport
+82,Auto rickshaw driver refusing short distance fare and overcharging,public_transport,en,benchmark_102,public_transport,public_transport,public_transport,public_transport,public_transport,noise,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport
+83,bus stop par commuter shelter broken h train timing delay,public_transport,hinglish,benchmark_102,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport
+84,Illegal street hawkers occupying entire pedestrian footpath,encroachment,en,benchmark_102,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment
+85,फूटपाथवर अनधिकृत फेरीवाल्यांनी अतिक्रमण केले आहे,encroachment,mr,benchmark_102,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment
+86,footpath par illegal kabza ho gaya h hawker shop chala rahe h,encroachment,hinglish,benchmark_102,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment
+87,सार्वजनिक जमीन पर अवैध कब्जा करके दुकान बना ली गई है,encroachment,hi,benchmark_102,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment
+88,Unauthorized hoarding and banner blocking traffic view,encroachment,en,benchmark_102,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment
+89,illegal construction kar rahe h public land encroach karke,encroachment,hinglish,benchmark_102,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment
+90,Chain snatching incident reported near dimly lit alley police patrol needed,public_safety,en,benchmark_102,public_safety,public_safety,public_safety,public_safety,public_safety,public_safety,public_safety,public_safety,public_safety,public_safety,public_safety,public_safety
+91,रात्रीच्या वेळी रस्त्यावर महिलांची छेडछाड आणि चोरीचे प्रकार,public_safety,mr,benchmark_102,public_safety,public_safety,public_safety,public_safety,traffic,public_safety,public_safety,public_safety,public_safety,public_safety,public_safety,public_safety
+92,chori ho gayi h chain snatching robbery night patrol police,public_safety,hinglish,benchmark_102,public_safety,public_safety,public_safety,public_safety,public_safety,public_safety,public_safety,public_safety,public_safety,public_safety,public_safety,public_safety
+93,अंधेरे मोड़ पर शराबियों का जमावड़ा रहता है लोग असुरक्षित हैं,public_safety,hi,benchmark_102,public_safety,public_safety,public_safety,public_safety,public_safety,public_safety,public_safety,public_safety,public_safety,public_safety,public_safety,public_safety
+94,Drunkards gambling in public park creating unsafe environment,public_safety,en,benchmark_102,public_safety,public_safety,public_safety,public_safety,environment,public_safety,public_safety,public_safety,public_safety,public_safety,public_safety,public_safety
+95,thief snatched bag and escaped unsafe area cctv needed,public_safety,hinglish,benchmark_102,public_safety,public_safety,public_safety,public_safety,public_safety,public_safety,public_safety,public_safety,public_safety,public_safety,public_safety,public_safety
+96,Mosquito breeding in stagnant water leading to dengue malaria cases,health,en,benchmark_102,health,health,health,health,health,health,health,health,health,health,health,health
+97,डासांचा प्रादुर्भाव वाढला आहे डेंग्यूचे रुग्ण आढळले आहेत औषधफवारणी करा,health,mr,benchmark_102,health,health,health,health,health,health,health,health,health,health,health,health
+98,dengue machhar bohot ho gaye h fogging dawa spray karwao,health,hinglish,benchmark_102,health,health,health,health,health,health,health,health,health,health,health,health
+99,इलाके में मलेरिया फैल रहा है स्वास्थ्य विभाग छिड़काव करे,health,hi,benchmark_102,health,health,health,health,health,health,health,health,health,health,health,health
+100,Primary health clinic doctor absent and no ambulance available,health,en,benchmark_102,health,health,health,health,health,health,health,health,health,health,health,health
+101,mosquito breeding ho rahi h malaria outbreak risk dawa spray,health,hinglish,benchmark_102,health,health,health,health,health,health,health,health,health,health,health,health
+102,godown ke andar se lapte nikal rahi hai jaldi aao,fire,hinglish,unseen_55,fire,fire,fire,fire,fire,fire,pollution,pollution,pollution,pollution,sanitation,water
+103,आमच्या सोसायटीच्या मीटर रूमला आग लागली आहे,fire,mr,unseen_55,fire,electric,fire,fire,fire,electric,fire,fire,fire,fire,fire,fire
+104,पुराने बाजार की दुकान जल रही है लोग फंसे हैं,fire,hi,unseen_55,fire,fire,water,fire,electric,fire,fire,fire,fire,drainage,fire,fire
+105,kitchen madhe aag lagli aahe dhur khup aahe,fire,mr-latn,unseen_55,fire,fire,fire,fire,fire,fire,fire,fire,fire,fire,fire,fire
+106,pure building me gas ki smell aa rahi hai saans lene me dikkat,gas,hinglish,unseen_55,gas,gas,gas,gas,gas,gas,gas,gas,gas,gas,gas,gas
+107,हॉटेलच्या मागे गॅसचा वास येत आहे,gas,mr,unseen_55,gas,gas,gas,gas,gas,gas,gas,gas,gas,gas,gas,gas
+108,पाइपलाइन से गैस निकल रही है बहुत खतरा है,gas,hi,unseen_55,gas,gas,drainage,gas,drainage,gas,gas,gas,gas,gas,gas,gas
+109,hamari gali me kal raat se light gayi hui hai,electric,hinglish,unseen_55,electric,electric,electric,electric,electric,electric,electric,electric,electric,electric,electric,encroachment
+110,खांबावरील दिवा गेले आठ दिवस बंद आहे,electric,mr,unseen_55,electric,electric,drainage,electric,drainage,electric,electric,electric,electric,electric,electric,electric
+111,बिजली का खंभा झुक गया है तार नीचे लटक रहे हैं,electric,hi,unseen_55,electric,electric,environment,electric,environment,electric,electric,electric,electric,electric,electric,electric
+112,rastyavarchi light band aahe andhar aahe,electric,mr-latn,unseen_55,electric,electric,electric,electric,electric,electric,electric,electric,electric,electric,electric,environment
+113,nal me teen din se ek boond paani nahi aaya,water,hinglish,unseen_55,water,water,water,water,water,water,water,water,water,water,water,encroachment
+114,आमच्या भागात पाणीपुरवठा अनियमित झाला आहे,water,mr,unseen_55,water,water,water,water,electric,water,water,water,water,water,water,electric
+115,नल से पीला पानी आ रहा है पीने लायक नहीं,water,hi,unseen_55,water,water,water,water,water,water,water,water,water,water,water,water
+116,ghari pani yet nahi teen divas zale,water,mr-latn,unseen_55,water,water,water,water,water,water,water,water,water,water,sanitation,sanitation
+117,baarish ke baad poori colony me ghutne tak paani bhara hai,drainage,hinglish,unseen_55,drainage,drainage,drainage,drainage,drainage,drainage,drainage,drainage,drainage,drainage,drainage,sanitation
+118,चेंबर फुटून घाण पाणी रस्त्यावर वाहत आहे,drainage,mr,unseen_55,drainage,drainage,drainage,drainage,road,drainage,drainage,water,water,drainage,drainage,drainage
+119,सीवर का ढक्कन टूटा है गंदा पानी बाहर आ रहा है,drainage,hi,unseen_55,drainage,drainage,pollution,drainage,drainage,drainage,drainage,drainage,drainage,drainage,drainage,drainage
+120,gali ke kone pe kooda ka dher lag gaya hai,sanitation,hinglish,unseen_55,sanitation,sanitation,sanitation,fire,sanitation,sanitation,environment,environment,environment,sanitation,water,pollution
+121,घंटागाडी आठवडाभर आली नाही सगळीकडे कचरा,sanitation,mr,unseen_55,sanitation,sanitation,sanitation,sanitation,sanitation,sanitation,sanitation,sanitation,sanitation,sanitation,sanitation,sanitation
+122,मोहल्ले में सफाई कर्मचारी नहीं आते गंदगी फैली है,sanitation,hi,unseen_55,sanitation,sanitation,health,public_safety,health,sanitation,sanitation,sanitation,sanitation,sanitation,sanitation,sanitation
+123,kachra uchalla nahi khup vaas yetoy,sanitation,mr-latn,unseen_55,sanitation,sanitation,sanitation,sanitation,gas,sanitation,sanitation,sanitation,sanitation,sanitation,sanitation,sanitation
+124,highway pe bade bade gaddhe hain gaadi kharab ho rahi hai,road,hinglish,unseen_55,road,road,road,road,road,road,road,road,road,road,road,road
+125,पुलावरचा डांबरी रस्ता पूर्ण उखडला आहे,road,mr,unseen_55,road,road,road,road,road,road,road,road,road,road,road,road
+126,सड़क में गहरे गड्ढे हैं स्कूटर वाले गिर रहे हैं,road,hi,unseen_55,road,road,road,road,road,road,road,road,road,road,road,road
+127,chowk pe signal band hai gaadiyan atki hui hai,traffic,hinglish,unseen_55,traffic,traffic,traffic,traffic,traffic,traffic,traffic,traffic,traffic,traffic,traffic,environment
+128,शाळेसमोर रोज गाड्या उभ्या करतात रस्ता अडतो,traffic,mr,unseen_55,traffic,traffic,road,traffic,road,traffic,traffic,traffic,traffic,traffic,traffic,traffic
+129,चौराहे पर घंटों से जाम लगा है,traffic,hi,unseen_55,traffic,traffic,fire,traffic,fire,traffic,traffic,traffic,traffic,traffic,traffic,public_safety
+130,padosi raat bhar tez gaane bajate hain sona mushkil,noise,hinglish,unseen_55,noise,noise,noise,noise,noise,noise,noise,noise,noise,noise,noise,sanitation
+131,मंडळाचा डीजे रात्री दोन वाजेपर्यंत वाजत होता,noise,mr,unseen_55,noise,noise,health,noise,encroachment,noise,noise,noise,noise,noise,noise,noise
+132,शादी में देर रात तक बैंड बज रहा है,noise,hi,unseen_55,noise,noise,noise,noise,noise,noise,noise,noise,noise,noise,noise,noise
+133,purani building ki deewar me daraar aa gayi hai,housing,hinglish,unseen_55,housing,housing,housing,housing,housing,housing,housing,housing,housing,housing,housing,housing
+134,जुन्या वाड्याचा जिना कोसळण्याच्या स्थितीत आहे,housing,mr,unseen_55,housing,housing,environment,sanitation,housing,none,housing,housing,housing,sanitation,housing,encroachment
+135,मकान का छज्जा कभी भी गिर सकता है,housing,hi,unseen_55,housing,housing,housing,housing,housing,housing,housing,housing,housing,housing,housing,housing
+136,"aandhi me bada ped bijli ke taar pe gira nahi, sadak pe gira hai",environment,hinglish,unseen_55,electric,electric,environment,electric,environment,electric,environment,environment,environment,environment,electric,encroachment
+137,बागेतील झाडांची छाटणी झालेली नाही,environment,mr,unseen_55,environment,environment,housing,environment,animals,environment,environment,environment,environment,environment,environment,environment
+138,पार्क में घास और झाड़ियां बहुत बढ़ गई हैं,environment,hi,unseen_55,environment,environment,traffic,environment,health,environment,environment,environment,environment,environment,environment,environment
+139,factory ki chimney se kaala dhuan nikalta hai din bhar,pollution,hinglish,unseen_55,pollution,pollution,pollution,pollution,pollution,pollution,pollution,pollution,pollution,pollution,pollution,pollution
+140,नदीत रसायनमिश्रित पाणी सोडले जात आहे,pollution,mr,unseen_55,pollution,pollution,pollution,pollution,pollution,pollution,pollution,pollution,pollution,pollution,pollution,pollution
+141,कारखाने का केमिकल नाले में छोड़ा जा रहा है,pollution,hi,unseen_55,pollution,pollution,drainage,pollution,drainage,drainage,pollution,pollution,pollution,pollution,pollution,pollution
+142,society me awaara kutton ka jhund ghoomta hai,animals,hinglish,unseen_55,animals,animals,drainage,animals,drainage,animals,animals,animals,animals,animals,animals,road
+143,रस्त्यावर गायी बसलेल्या असतात अपघात होतात,animals,mr,unseen_55,animals,animals,road,animals,road,animals,animals,animals,animals,noise,animals,road
+144,गली में बंदर घरों में घुसकर सामान ले जाते हैं,animals,hi,unseen_55,animals,animals,public_safety,drainage,drainage,animals,animals,animals,animals,animals,animals,animals
+145,route 45 ki bus ghanta bhar late aati hai roz,public_transport,hinglish,unseen_55,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport
+146,एसटी बस थांब्यावर थांबतच नाही,public_transport,mr,unseen_55,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport
+147,मेट्रो की टिकट मशीन खराब पड़ी है,public_transport,hi,unseen_55,public_transport,public_transport,noise,public_transport,traffic,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport,public_transport
+148,dukaandaar ne footpath par apna saamaan rakh diya hai,encroachment,hinglish,unseen_55,encroachment,encroachment,encroachment,encroachment,encroachment,road,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment
+149,सार्वजनिक मैदानावर अनधिकृत शेड उभारले आहे,encroachment,mr,unseen_55,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment
+150,ठेले वालों ने पूरी सड़क घेर रखी है,encroachment,hi,unseen_55,encroachment,encroachment,road,road,pollution,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment
+151,raat ko gali me nashedi log ladkiyon ko pareshan karte hain,public_safety,hinglish,unseen_55,public_safety,public_safety,public_safety,public_safety,public_safety,public_safety,public_safety,public_safety,public_safety,public_safety,public_safety,water
+152,आमच्या भागात रात्री घरफोड्या वाढल्या आहेत,public_safety,mr,unseen_55,public_safety,public_safety,water,electric,electric,public_safety,public_safety,public_safety,public_safety,public_safety,public_safety,public_safety
+153,बाइक सवार ने महिला का पर्स छीन लिया,public_safety,hi,unseen_55,public_safety,public_safety,health,encroachment,encroachment,public_safety,public_safety,public_safety,public_safety,public_safety,public_safety,public_safety
+154,mohalle me kai logo ko dengue ho gaya hai fogging nahi hui,health,hinglish,unseen_55,health,health,health,health,health,health,health,health,health,health,health,health
+155,सरकारी दवाखान्यात डॉक्टर उपलब्ध नाहीत,health,mr,unseen_55,health,health,encroachment,encroachment,housing,health,health,health,health,health,health,health
+156,इलाके में उल्टी दस्त के मरीज बढ़ रहे हैं,health,hi,unseen_55,health,health,health,health,health,health,health,health,health,health,health,health
+157,road is flooded because the storm drain is choked,drainage,en,root_cause_13,drainage,drainage,drainage,drainage,drainage,drainage,drainage,drainage,drainage,drainage,drainage,drainage
+158,there was an accident on the main road due to a deep pothole,road,en,root_cause_13,road,road,road,road,road,road,road,road,road,road,road,road
+159,nala band hone ki wajah se sadak pe paani bhar gaya,drainage,hinglish,root_cause_13,drainage,drainage,drainage,drainage,drainage,drainage,drainage,drainage,drainage,drainage,drainage,environment
+160,गटार तुंबल्यामुळे रस्त्यावर पाणी साचले आहे,drainage,mr,root_cause_13,drainage,drainage,drainage,drainage,drainage,drainage,drainage,drainage,drainage,drainage,drainage,drainage
+161,खड्ड्यांमुळे रोज वाहतूक कोंडी होते,road,mr,root_cause_13,road,road,road,traffic,road,traffic,road,road,road,traffic,road,road
+162,gaddhon ki wajah se roz traffic jam lagta hai,road,hinglish,root_cause_13,road,road,traffic,traffic,traffic,traffic,traffic,traffic,traffic,traffic,traffic,public_transport
+163,short circuit ki wajah se dukaan me aag lag gayi,electric,hinglish,root_cause_13,electric,electric,fire,fire,fire,electric,fire,fire,fire,fire,fire,road
+164,massive traffic jam because the signal is not working,traffic,en,root_cause_13,traffic,traffic,traffic,traffic,traffic,traffic,traffic,traffic,traffic,traffic,traffic,traffic
+165,जमा कचरे के कारण नाली जाम हो गई है,sanitation,hi,root_cause_13,sanitation,sanitation,sanitation,sanitation,sanitation,sanitation,drainage,sanitation,sanitation,road,sanitation,sanitation
+166,mosquitoes everywhere because of stagnant gutter water,drainage,en,root_cause_13,drainage,drainage,drainage,health,drainage,drainage,health,health,health,health,health,health
+167,hawkers ne footpath gher liya isliye log road pe chal rahe hain,encroachment,hinglish,root_cause_13,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment,encroachment
+168,झाड पडल्यामुळे रस्ता बंद झाला आहे,environment,mr,root_cause_13,environment,environment,environment,environment,road,environment,environment,environment,environment,environment,environment,environment
+169,"street is dark because the street lights are broken, chain snatching is happening",electric,en,root_cause_13,electric,electric,public_safety,public_safety,public_safety,electric,electric,electric,public_safety,public_safety,public_safety,electric

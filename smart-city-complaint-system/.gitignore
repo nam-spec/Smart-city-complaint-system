@@ -39,3 +39,22 @@ Thumbs.db
 
 backend/uploads/
 ml/data/final_priority_dataset.csv
+
+# ---- Large data kept OUTSIDE the repo (added Dec 2026) ----
+# Evaluation images (~6 GB) live in C:/images of Major project/urbanpulse_images
+# (set URBANPULSE_IMAGES to use another folder). Only the small manifest is tracked.
+ml/data/new_eval/images/
+ml/data/new_eval/*.csv.gz
+ml/data/new_eval/_port/
+# Regenerable CLIP feature cache (7 MB) and Colab/Kaggle upload bundles
+ml/ai_image_detector/results/features.npz
+ml/paper_experiments/baselines/*.zip
+ml/paper_experiments/baselines/*.npz
+# Never commit images, archives or large binaries by accident
+*.zip
+*.7z
+*.rar
+*.gz
+*.mp4
+*.mov
+*.heic

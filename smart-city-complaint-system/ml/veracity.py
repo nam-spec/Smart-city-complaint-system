@@ -99,7 +99,7 @@ def assess_complaint_image(image_input, text_category=None, symptom_category=Non
                 "explanation": "The uploaded file is not a valid image."}
 
     # 1. image classification (independent of text)
-    img_cls, sim, ai_p = None, None, None
+    img_cls, sim, ai_p, ai_thr = None, None, None, None
     try:
         img_cls = cv.classify_image(image)
         if img_cls is not None:
@@ -108,14 +108,15 @@ def assess_complaint_image(image_input, text_category=None, symptom_category=Non
             # The zero-shot "AI render vs real photo" check is only meaningful for photos of scenes.
             # Screenshots, documents and app UIs look like "digital art" to CLIP, so skip it for them.
             if img_cls["category"] != cv.NON_CIVIC and img_cls["non_civic_probability"] < 0.5:
-                ai_p = cv.ai_generated_probability(emb)
+                ai_p, ai_thr = cv.ai_probe_probability(image)
     except Exception as e:
         print(f"CLIP image analysis failed: {e}")
         img_cls = None
 
     # 2. forensic authenticity
     try:
-        auth = analyze_authenticity(image_input, latitude=latitude, longitude=longitude, clip_ai_probability=ai_p)
+        auth = analyze_authenticity(image_input, latitude=latitude, longitude=longitude,
+                                    ai_probe=(ai_p, ai_thr) if ai_p is not None else None)
     except Exception as e:
         print(f"Authenticity analysis failed: {e}")
         auth = {"risk_score": 0.0, "verdict": "AUTHENTIC", "signals": [], "phash": None}

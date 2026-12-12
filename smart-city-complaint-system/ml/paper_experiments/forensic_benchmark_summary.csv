@@ -1,0 +1,14 @@
+variant,label,n,flagged_pct,likely_fake_pct,mean_risk
+ai_c2pa_xmp,fake,31,100.0,100.0,0.908
+ai_metadata_stripped,fake,31,9.67741935483871,0.0,0.11994516129032258
+ai_sd_metadata,fake,31,100.0,100.0,0.908
+edited_photoshop,fake,31,100.0,0.0,0.3676548387096774
+genuine_camera,genuine,31,0.0,0.0,0.027161290322580644
+genuine_no_exif_png,genuine,31,0.0,0.0,0.08
+genuine_whatsapp,genuine,31,3.225806451612903,0.0,0.09979354838709677
+gps_mismatch_50km,fake,31,100.0,9.67741935483871,0.5135806451612903
+old_and_far,fake,31,100.0,100.0,0.7081483870967742
+old_photo_2y,fake,31,100.0,0.0,0.41629677419354844
+screenshot_png,fake,31,100.0,0.0,0.45
+screenshot_whatsapp_jpeg,fake,31,100.0,0.0,0.4
+spliced,fake,31,64.51612903225806,0.0,0.35641935483870973

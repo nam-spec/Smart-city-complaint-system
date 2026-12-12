@@ -1,0 +1,26 @@
+test,method,n_ai,n_real,precision,recall,f1,fpr,auc,tp,fp,fn,tn
+unseen generator: chatgpt,metadata/forensic gate (fake_detector),13,459,3.9,100.0,7.4,70.6,0.996,13,324,0,135
+unseen generator: chatgpt,CLIP zero-shot 'AI render' (current AI_VISUAL),13,459,0.0,0.0,0,0.9,0.137,0,4,13,455
+unseen generator: chatgpt,current full gate (forensic + zero-shot),13,459,3.8,100.0,7.4,71.2,0.996,13,327,0,132
+unseen generator: chatgpt,CLIP linear probe (new),13,459,75.0,46.2,57.1,0.4,0.962,6,2,7,457
+unseen generator: chatgpt,full gate + probe (proposed),13,459,3.8,100.0,7.4,71.2,0.998,13,327,0,132
+unseen generator: gemini,metadata/forensic gate (fake_detector),31,459,4.1,45.2,7.6,70.6,0.521,14,324,17,135
+unseen generator: gemini,CLIP zero-shot 'AI render' (current AI_VISUAL),31,459,0.0,0.0,0,0.9,0.33,0,4,31,455
+unseen generator: gemini,current full gate (forensic + zero-shot),31,459,4.1,45.2,7.5,71.2,0.52,14,327,17,132
+unseen generator: gemini,CLIP linear probe (new),31,459,78.6,71.0,74.6,1.3,0.986,22,6,9,453
+unseen generator: gemini,full gate + probe (proposed),31,459,7.1,80.6,13.0,71.7,0.813,25,329,6,130
+unseen generator: other,metadata/forensic gate (fake_detector),6,459,0.0,0.0,0,70.6,0.108,0,324,6,135
+unseen generator: other,CLIP zero-shot 'AI render' (current AI_VISUAL),6,459,0.0,0.0,0,0.9,0.669,0,4,6,455
+unseen generator: other,current full gate (forensic + zero-shot),6,459,0.0,0.0,0,71.2,0.107,0,327,6,132
+unseen generator: other,CLIP linear probe (new),6,459,16.7,16.7,16.7,1.1,0.759,1,5,5,454
+unseen generator: other,full gate + probe (proposed),6,459,0.3,16.7,0.6,71.5,0.26,1,328,5,131
+WhatsApp-stripped AI images,metadata/forensic gate (fake_detector),15,459,0.0,0.0,0,70.6,0.13,0,324,15,135
+WhatsApp-stripped AI images,CLIP zero-shot 'AI render' (current AI_VISUAL),15,459,0.0,0.0,0,0.9,0.442,0,4,15,455
+WhatsApp-stripped AI images,current full gate (forensic + zero-shot),15,459,0.0,0.0,0,71.2,0.129,0,327,15,132
+WhatsApp-stripped AI images,CLIP linear probe (new),15,459,76.5,86.7,81.2,0.9,0.993,13,4,2,455
+WhatsApp-stripped AI images,full gate + probe (proposed),15,459,3.8,86.7,7.3,71.5,0.845,13,328,2,131
+all generators seen in training,metadata/forensic gate (fake_detector),13,459,1.5,38.5,2.9,70.6,0.453,5,324,8,135
+all generators seen in training,CLIP zero-shot 'AI render' (current AI_VISUAL),13,459,0.0,0.0,0,0.9,0.269,0,4,13,455
+all generators seen in training,current full gate (forensic + zero-shot),13,459,1.5,38.5,2.9,71.2,0.452,5,327,8,132
+all generators seen in training,CLIP linear probe (new),13,459,76.5,100.0,86.7,0.9,0.998,13,4,0,455
+all generators seen in training,full gate + probe (proposed),13,459,3.8,100.0,7.3,71.5,0.97,13,328,0,131

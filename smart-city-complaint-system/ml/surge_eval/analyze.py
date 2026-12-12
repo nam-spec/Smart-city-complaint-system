@@ -27,7 +27,7 @@ PAL = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d
 INK, INK2, GRID = "#0b0b0b", "#52514e", "#e4e3df"
 plt.rcParams.update({"font.size": 10, "axes.edgecolor": INK2, "axes.labelcolor": INK, "xtick.color": INK2,
                      "ytick.color": INK2, "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.6,
-                     "axes.spines.top": False, "axes.spines.right": False, "figure.dpi": 150,
+                     "axes.spines.top": False, "axes.spines.right": False, "figure.dpi": 150, "savefig.dpi": 300,
                      "savefig.bbox": "tight", "legend.frameon": False})
 
 KEY = ["proposed_mw", "proposed", "scan", "cusum", "count"]
@@ -130,7 +130,8 @@ md.append("## Table 6 - Cost of gate false positives on genuine surges\n\n" + t6
 # real-data validation
 e = epi.dropna(subset=["random_simpson"])
 w1 = wilcoxon(e["simpson"], e["random_simpson"], alternative="greater")
-w2 = wilcoxon(e["median_res_hours"], e["random_median_res_hours"])
+_r = e[["median_res_hours", "random_median_res_hours"]].dropna()
+w2 = wilcoxon(_r["median_res_hours"], _r["random_median_res_hours"])
 md.append("## Real-data validation (test period, no injection, proposed @ 25/day)\n\n"
           f"- Episodes: {len(epi)} (median size {epi.n_complaints.median():.0f} complaints).\n"
           f"- Same-incident text homogeneity (Simpson index of the 311 descriptor, not used by the detector): "
