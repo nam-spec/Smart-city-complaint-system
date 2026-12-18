@@ -1,0 +1,19 @@
+Started 16-12-2026 19:16:10.24 
+skip exact duplicate: Gemini_Generated_Image_9e6922ef2ea397e3.png
+skip exact duplicate: Municipal Water Tanker Queue.png
+skip exact duplicate: image-MAHd32f_7lQ.png
+photos: 53 from C:\Extra AI images
+Loading CLIP model (openai/clip-vit-base-patch32)...
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+CLIP model loaded successfully.
+  10/53  (6s)
+  20/53  (11s)
+  30/53  (17s)
+  40/53  (23s)
+  50/53  (28s)
+  53/53  (30s)
+verdicts: Counter({'LIKELY_FAKE': 52, 'AUTHENTIC': 1})
+signals: Counter({'NO_CAMERA_DATA': 53, 'AI_METADATA': 52, 'AI_VISUAL': 33, 'EDITING_SOFTWARE': 17})
+errors: 0
+FOLDER TEST DONE
+EXIT 0 

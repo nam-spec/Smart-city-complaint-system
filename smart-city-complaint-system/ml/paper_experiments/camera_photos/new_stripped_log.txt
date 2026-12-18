@@ -1,0 +1,15 @@
+Started 16-12-2026 19:59:45.01 
+photos: 50 from C:\whatsapp stripped
+Loading CLIP model (openai/clip-vit-base-patch32)...
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+CLIP model loaded successfully.
+  10/50  (11s)
+  20/50  (23s)
+  30/50  (35s)
+  40/50  (48s)
+  50/50  (60s)
+verdicts: Counter({'LIKELY_FAKE': 31, 'AUTHENTIC': 19})
+signals: Counter({'NO_CAMERA_DATA': 50, 'AI_VISUAL': 31})
+errors: 0
+FOLDER TEST DONE
+EXIT 0 
